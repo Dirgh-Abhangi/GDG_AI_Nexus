@@ -1,0 +1,31 @@
+# Local Postgres with pgvector, matching what Neon runs in production.
+#
+# Host port 15432 is deliberately outside the 5432-5436 range, where other
+# projects on this machine already run Postgres containers.
+#
+# Pinned to the pgvector image rather than plain postgres so the extension is
+# present without a build step. Keep the major version aligned with the Neon
+# project so a migration that works here works there.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: gdg_faq_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gdg
+      POSTGRES_PASSWORD: gdg_local_dev
+      POSTGRES_DB: gdg_faq
+    ports:
+      - "15432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Migrations and the seed script must not run before the server accepts
+      # connections, so depend on this rather than on the container starting.
+      test: ["CMD-SHELL", "pg_isready -U gdg -d gdg_faq"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

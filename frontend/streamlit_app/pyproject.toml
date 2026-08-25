@@ -1,0 +1,15 @@
+# Ruff settings for the Streamlit surface, matching backend/pyproject.toml so the
+# two halves of the repo are held to one style.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+# client and views are local modules; Streamlit puts the app directory on
+# sys.path, so they import flat rather than as a package.
+known-first-party = ["client", "views"]

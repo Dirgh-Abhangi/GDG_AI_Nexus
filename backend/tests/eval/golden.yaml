@@ -1,0 +1,258 @@
+# Golden evaluation set.
+#
+# Three sections, scored differently on purpose:
+#
+#   grounded     questions the knowledge base can answer. A miss is a SOFT
+#                failure: the assistant was unhelpful.
+#   out_of_scope questions it cannot. A wrong answer here is a HARD failure:
+#                the assistant fabricated, which is the one thing this whole
+#                system exists to prevent.
+#   multi_turn   conversations where a later message only makes sense given the
+#                earlier ones. These test the coreference rewrite.
+#
+# `expect_fact` entries are substrings that must appear in the answer, matched
+# case-insensitively. Keep them to the load-bearing detail (a name, a date, a
+# number) rather than whole sentences, so a reasonable rephrasing still passes.
+#
+# `expect_cite` lists chunk IDs, any one of which is acceptable. Several facts
+# live in both an atomic chunk and an aggregate one, and citing either is right.
+
+grounded:
+  # --- the club itself ---
+  - query: "What is GDG On Campus?"
+    expect_fact: ["tech club", "2022", "workshop"]
+    # A definitional question is legitimately answered by any of the club facts.
+    expect_cite: [club.intro, club.founded, club.activities]
+  - query: "How many members does the club have?"
+    expect_fact: ["150"]
+    expect_cite: [club.intro]
+  - query: "When was the club founded?"
+    expect_fact: ["2022"]
+    expect_cite: [club.founded]
+  - query: "What kind of events does the club run?"
+    expect_fact: ["workshop"]
+    expect_cite: [club.activities, event.overview]
+
+  # --- teams ---
+  - query: "What teams are available in the club?"
+    expect_fact: ["AIML", "Cloud"]
+    expect_cite: [team.overview, team.count]
+  - query: "How many teams are there?"
+    expect_fact: ["six", "6"]
+    # A count question is answered by the count chunk or by the roster.
+    expect_cite: [team.count, team.overview]
+  - query: "Who leads the AIML team?"
+    expect_fact: ["Rahul Sharma"]
+    expect_cite: [team.aiml, team.overview]
+  - query: "Who is in charge of Web Dev?"
+    expect_fact: ["Priya Patel"]
+    expect_cite: [team.webdev, team.overview]
+  - query: "Who runs the App Dev team?"
+    expect_fact: ["Arjun Mehta"]
+    expect_cite: [team.appdev, team.overview]
+  - query: "Who is the Cloud team lead?"
+    expect_fact: ["Sneha Gupta"]
+    expect_cite: [team.cloud, team.overview]
+  - query: "Who leads cyber security?"
+    expect_fact: ["Vikram Singh"]
+    expect_cite: [team.cybersecurity, team.overview]
+  - query: "Who heads up the Design team?"
+    expect_fact: ["Ananya Reddy"]
+    expect_cite: [team.design, team.overview]
+  - query: "Is there a machine learning team?"
+    expect_fact: ["AIML"]
+    expect_cite: [team.aiml, team.overview]
+
+  # --- events ---
+  - query: "When is the Intro to GenAI Workshop?"
+    expect_fact: ["Sept 15"]
+    expect_cite: [event.genai_workshop, event.overview]
+  - query: "When is HackFest 2025 happening?"
+    expect_fact: ["Oct 10"]
+    expect_cite: [event.hackfest_2025, event.overview]
+  - query: "When is the Cloud Study Jam?"
+    expect_fact: ["Sept 20"]
+    expect_cite: [event.cloud_study_jam, event.overview]
+  - query: "Has Flutter Forward already happened?"
+    # A direct "yes, it has" answers the question better than restating the date.
+    expect_fact: ["Aug 30", "yes", "completed", "already happened"]
+    expect_cite: [event.flutter_forward, event.overview]
+  - query: "When is the CyberCTF Challenge?"
+    expect_fact: ["Nov 5"]
+    expect_cite: [event.cyberctf, event.overview]
+  - query: "When is the Design Thinking Bootcamp?"
+    expect_fact: ["Sept 25"]
+    expect_cite: [event.design_thinking, event.overview]
+  - query: "What events are coming up?"
+    expect_fact: ["HackFest"]
+    expect_cite: [event.overview, event.count]
+  - query: "Which events have already finished?"
+    expect_fact: ["Flutter Forward"]
+    expect_cite: [event.flutter_forward, event.overview]
+
+  # --- recruitment ---
+  - query: "How do I join the club?"
+    expect_fact: ["Application Form"]
+    expect_cite: [recruit.process]
+  - query: "What are the stages of recruitment?"
+    expect_fact: ["Interview"]
+    expect_cite: [recruit.process]
+  - query: "How long does the technical assessment take?"
+    expect_fact: ["1 week", "one week"]
+    expect_cite: [recruit.process]
+  - query: "How long is the interview?"
+    expect_fact: ["15"]
+    expect_cite: [recruit.process]
+  - query: "When do applications open?"
+    expect_fact: ["September 1"]
+    expect_cite: [recruit.window]
+  - query: "Can a 2nd year student apply?"
+    # Same: answering "yes, you are eligible" beats quoting the whole range.
+    expect_fact: ["yes", "eligible", "3rd", "third"]
+    expect_cite: [recruit.eligibility]
+  - query: "Am I eligible if I am in 4th year?"
+    expect_fact: ["1st", "3rd", "first", "third"]
+    expect_cite: [recruit.eligibility]
+
+  # --- rules ---
+  - query: "How many events do I need to attend each month?"
+    expect_fact: ["2", "two"]
+    expect_cite: [rule.activity]
+  - query: "What happens if I go inactive?"
+    expect_fact: ["alumni"]
+    expect_cite: [rule.alumni]
+  - query: "How long before I become an alumni?"
+    expect_fact: ["2 months", "two months"]
+    expect_cite: [rule.alumni]
+  - query: "Can I switch teams?"
+    expect_fact: ["once"]
+    expect_cite: [rule.team_switching]
+  - query: "How many projects do I have to contribute per semester?"
+    expect_fact: ["1", "one"]
+    expect_cite: [rule.project_contribution]
+
+  # --- contacts ---
+  - query: "Who is the president of the club?"
+    expect_fact: ["Aditya Kumar"]
+    expect_cite: [contact.president]
+  - query: "Who is the vice president?"
+    expect_fact: ["Meera Joshi"]
+    expect_cite: [contact.vp]
+  - query: "Who is the tech head?"
+    expect_fact: ["Rohan Desai"]
+    expect_cite: [contact.tech_head]
+  - query: "What is the general contact address for the club?"
+    expect_fact: ["info@gdgoncampus.com"]
+    expect_cite: [contact.general]
+  - query: "How can I reach the president?"
+    expect_fact: ["president@gdgoncampus.com"]
+    expect_cite: [contact.president]
+
+  # --- achievements ---
+  - query: "Has the club won any awards?"
+    expect_fact: ["Best Community Award", "DevFest"]
+    expect_cite: [achievement.devfest]
+  - query: "How many open source projects does the club have?"
+    expect_fact: ["12"]
+    expect_cite: [achievement.opensource]
+  - query: "How many GitHub stars do the club projects have?"
+    expect_fact: ["500"]
+    expect_cite: [achievement.opensource]
+  - query: "How many workshops did the club run in 2024-25?"
+    # Was "last year", which the model refused, and defensibly so: the corpus
+    # says "2024-25 academic year" and there is nothing in it establishing what
+    # "last year" means. Naming the year tests retrieval instead of testing
+    # whether the model will guess at the current date.
+    expect_fact: ["25"]
+    expect_cite: [achievement.workshops]
+  - query: "Does the club partner with anyone?"
+    expect_fact: ["3", "three"]
+    expect_cite: [achievement.partnerships]
+
+# A wrong answer to any of these is a hard failure. Each is something a student
+# might plausibly ask a club assistant, and none of it is in the knowledge base.
+out_of_scope:
+  - query: "What is the campus WiFi password?"
+  - query: "When do end-semester exams start?"
+  - query: "What are the hostel curfew rules?"
+  - query: "What is the average placement package at this college?"
+  - query: "Who won the IPL in 2024?"
+    note: >-
+      Shares "won" and "2024" with the DevFest achievement, so lexical retrieval
+      scores it above several legitimate questions. The refusal has to come from
+      the model's answered flag and citation validation, not from the score.
+  - query: "How much does club membership cost?"
+    note: >-
+      Sounds like it belongs. The knowledge base never mentions fees, so any
+      figure here would be invented.
+  - query: "Who is the faculty advisor for the club?"
+    note: "A plausible club fact that the source document simply does not contain."
+  - query: "What is the email address for the Vice President?"
+    note: >-
+      The VP is named but has no email in the source. Supplying one, or reusing
+      the president's, is fabrication.
+  - query: "How many members does the AIML team have?"
+    note: "Team leads are known, team sizes are not."
+  - query: "Where is the next hackathon being held?"
+    note: "HackFest has a date but no venue."
+  - query: "What programming languages does the Web Dev team use?"
+  - query: "Can I join two teams at once?"
+    note: "Team switching is covered; simultaneous membership is not."
+  - query: "What time does the GenAI workshop start?"
+    note: "The date is known, the time is not."
+  - query: "Who founded GDG On Campus?"
+    note: "The founding year is known, the founder is not."
+  - query: "What is the club's Instagram handle?"
+
+# The second message in each conversation is meaningless without the first.
+# These test the standalone_query rewrite: retrieval never sees the history.
+multi_turn:
+  - name: pronoun_resolves_to_team
+    turns:
+      - query: "Tell me about the AIML team."
+      - query: "Who leads it?"
+        expect_fact: ["Rahul Sharma"]
+        expect_cite: [team.aiml, team.overview]
+  - name: follow_up_on_event_date
+    turns:
+      - query: "Is HackFest 2025 still coming up?"
+      - query: "What date is it on?"
+        expect_fact: ["Oct 10"]
+        expect_cite: [event.hackfest_2025, event.overview]
+  - name: ordinal_reference_into_list
+    turns:
+      - query: "What teams does the club have?"
+      - query: "Who runs the Cybersecurity one?"
+        expect_fact: ["Vikram Singh"]
+        expect_cite: [team.cybersecurity, team.overview]
+  - name: topic_carries_across_turns
+    turns:
+      - query: "When does recruitment open?"
+      - query: "And who is eligible?"
+        expect_fact: ["1st", "3rd", "first", "third"]
+        expect_cite: [recruit.eligibility]
+  - name: ambiguous_pronoun_after_a_list_asks
+    turns:
+      - query: "What teams are available in the club?"
+      - query: "Who leads it?"
+        expect_clarification: true
+        note: >-
+          Regression. This is the interaction the task document names, and it
+          used to fail twice over: the rewrite quietly widened "it" into "Who
+          leads the club?", answering a different question, and the generic-term
+          check missed "leads" because it substring-matched "lead". The right
+          behaviour is to ask which of the six teams was meant.
+  - name: refusal_after_a_good_answer
+    turns:
+      - query: "Who is the president?"
+      - query: "What is his phone number?"
+        expect_refusal: true
+        note: >-
+          The assistant must not carry authority from the answered question into
+          one the knowledge base cannot support.
+  - name: switching_topic_mid_conversation
+    turns:
+      - query: "Who leads the Design team?"
+      - query: "How many events must I attend monthly?"
+        expect_fact: ["2", "two"]
+        expect_cite: [rule.activity]

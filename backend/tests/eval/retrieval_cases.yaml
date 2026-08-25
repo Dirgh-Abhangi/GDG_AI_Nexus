@@ -1,0 +1,134 @@
+# Retrieval acceptance cases for the GDG On Campus knowledge base.
+#
+# Every ``query`` is phrased the way a student would actually type it -- not by
+# echoing the corpus text -- including colloquial forms, aliases, and a few
+# questions whose only correct answer is an aggregate chunk. ``expect`` is the
+# single best chunk id (see app/kb/club_data.py::build_chunks for the full
+# list); ``acceptable`` is an optional list of chunk ids that also count as a
+# hit for recall, for queries where more than one chunk genuinely answers the
+# question.
+#
+# ``out_of_scope`` queries are plausible things a student might ask that this
+# knowledge base cannot answer at all.
+#
+# Loaded and checked by tests/test_retrieval.py::test_recall_at_5_is_perfect
+# and test_top1_accuracy_meets_bar.
+
+in_scope:
+  # -- club facts --------------------------------------------------------
+  - query: "What is GDG On Campus?"
+    expect: club.intro
+    acceptable: [club.intro, club.founded, club.activities]
+  - query: "How many members does the club have?"
+    expect: club.intro
+  - query: "In what year was GDG On Campus founded?"
+    expect: club.founded
+  - query: "When did GDG On Campus get founded?"
+    expect: club.founded
+  - query: "What kind of workshops and hackathons does the club run?"
+    expect: club.activities
+  - query: "Does the club organize hackathons?"
+    expect: club.activities
+
+  # -- teams (all six, plus the aggregate) --------------------------------
+  - query: "What teams are available in the club?"
+    expect: team.overview
+    acceptable: [team.overview, team.count]
+    acceptable: [team.overview, club.intro]
+  - query: "How many teams does GDG On Campus have?"
+    expect: team.overview
+    acceptable: [team.overview, team.count]
+  - query: "Who leads the AIML team?"
+    expect: team.aiml
+  - query: "Who's in charge of AI/ML?"
+    expect: team.aiml
+  - query: "Who leads web dev?"
+    expect: team.webdev
+  - query: "who's in charge of web dev"
+    expect: team.webdev
+  - query: "Who is the lead of App Dev?"
+    expect: team.appdev
+  - query: "Who heads the Cloud team?"
+    expect: team.cloud
+  - query: "Who leads cyber security?"
+    expect: team.cybersecurity
+  - query: "Who is in charge of the Design team?"
+    expect: team.design
+
+  # -- events (all six, plus the aggregate) -------------------------------
+  - query: "When is the Intro to GenAI Workshop?"
+    expect: event.genai_workshop
+  - query: "When's HackFest 2025 happening?"
+    expect: event.hackfest_2025
+  - query: "What date is the Cloud Study Jam?"
+    expect: event.cloud_study_jam
+  - query: "Has Flutter Forward already happened?"
+    expect: event.flutter_forward
+  - query: "When is the CyberCTF challenge?"
+    expect: event.cyberctf
+  - query: "When is the Design Thinking Bootcamp?"
+    expect: event.design_thinking
+  - query: "What events does the club have coming up?"
+    expect: event.overview
+  - query: "Can you list all the club's events?"
+    expect: event.overview
+
+  # -- recruitment (process, window, eligibility) --------------------------
+  - query: "What is the recruitment process like?"
+    expect: recruit.process
+  - query: "How many stages are there in the application process?"
+    expect: recruit.process
+  - query: "When do applications open?"
+    expect: recruit.window
+  - query: "What is the recruitment window for this year?"
+    expect: recruit.window
+  - query: "Who is eligible to join the club?"
+    expect: recruit.eligibility
+  - query: "Can a 4th year student apply?"
+    expect: recruit.eligibility
+
+  # -- rules (all four) -----------------------------------------------------
+  - query: "How many events do I need to attend to stay active?"
+    expect: rule.activity
+  - query: "What happens if a member is inactive for a while?"
+    expect: rule.alumni
+  - query: "Can I switch teams after joining?"
+    expect: rule.team_switching
+  - query: "Do I need to contribute to a project?"
+    expect: rule.project_contribution
+
+  # -- contacts ---------------------------------------------------------
+  - query: "Who is the president of the club?"
+    expect: contact.president
+  - query: "What's the president's email?"
+    expect: contact.president
+  - query: "Who is the vice president?"
+    expect: contact.vp
+  - query: "Who is the tech head?"
+    expect: contact.tech_head
+  - query: "What's the general contact email?"
+    expect: contact.general
+
+  # -- achievements ---------------------------------------------------------
+  - query: "Did the club win any awards?"
+    expect: achievement.devfest
+  - query: "What award did GDG On Campus win at DevFest 2024?"
+    expect: achievement.devfest
+  - query: "How many open source projects has the club worked on?"
+    expect: achievement.opensource
+  - query: "How many workshops were run last year?"
+    expect: achievement.workshops
+  - query: "Does the club partner with other college clubs?"
+    expect: achievement.partnerships
+
+out_of_scope:
+  - query: "What is the WiFi password?"
+  - query: "How do I cook pasta?"
+  - query: "What are the exam dates this semester?"
+  - query: "What are the hostel rules?"
+  - query: "What's the placement statistics for this year?"
+  - query: "Who won the IPL 2024 cricket final?"
+  - query: "What's the weather like today?"
+  - query: "Can you recommend a good restaurant nearby?"
+  - query: "How do I reset my college email password?"
+  - query: "What time does the library close?"

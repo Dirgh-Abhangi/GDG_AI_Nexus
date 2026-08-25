@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@theme {
+  --font-sans: "Geist Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", monospace;
+
+  /* Google Brand Accents */
+  --color-google-blue: #4285F4;
+  --color-google-red: #EA4335;
+  --color-google-yellow: #FBBC05;
+  --color-google-green: #34A853;
+  --color-google-dark: #202124;
+
+  --color-accent-50: #EEF4FE;
+  --color-accent-100: #D8E6FD;
+  --color-accent-200: #B5D2FB;
+  --color-accent-300: #8AB4F8;
+  --color-accent-400: #669DF6;
+  --color-accent-500: #4285F4;
+  --color-accent-600: #1A73E8;
+  --color-accent-700: #1557B0;
+
+  /* Semantic UI Colors */
+  --color-ok: #34A853;
+  --color-warn: #FBBC05;
+  --color-bad: #EA4335;
+
+  --radius-surface: 14px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+}
+
+:root {
+  color-scheme: light;
+  --bg-main: #F8F9FA;
+  --bg-card: #FFFFFF;
+  --border-subtle: #E8EAED;
+  --border-light: #F1F3F4;
+  --text-primary: #1F2937;
+  --text-secondary: #5F6368;
+  --text-muted: #80868B;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular figures for leaderboards, timers and metrics */
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sleek custom scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94A3B8;
+}
+
+/* Subtle elevation cards */
+.gdg-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gdg-card:hover {
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  border-color: #D1D5DB;
+}
+
+/* Google 4-Color gradient line / dots */
+.google-gradient-bar {
+  background: linear-gradient(90deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%);
+}
+
+.google-gradient-text {
+  background: linear-gradient(135deg, #1A73E8 0%, #4285F4 50%, #34A853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Pulse animation for live badge */
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+.animate-pulse-live {
+  animation: pulse-live 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Obsidian Glass Shining & Glowing Animations */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-200%) skewX(-25deg);
+  }
+  40%, 100% {
+    transform: translateX(300%) skewX(-25deg);
+  }
+}
+
+.animate-shine-sweep {
+  animation: shine-sweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes border-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 16px -3px rgba(66, 133, 244, 0.4), 0 0 6px -2px rgba(234, 67, 53, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 22px -2px rgba(52, 168, 83, 0.45), 0 0 8px -1px rgba(251, 188, 5, 0.4);
+  }
+}
+
+.animate-border-glow {
+  animation: border-glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes bracket-breathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(66, 133, 244, 0.4));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(66, 133, 244, 0.8)) drop-shadow(0 0 4px rgba(234, 67, 53, 0.6));
+  }
+}
+
+.animate-bracket-breathe {
+  animation: bracket-breathe 2.5s ease-in-out infinite;
+}
+
+@keyframes gdg-scan-beam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+.animate-gdg-scan {
+  animation: gdg-scan-beam 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Obsidian Glass Button & Badge Helpers */
+.obsidian-button {
+  background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.obsidian-button:hover {
+  border-color: rgba(66, 133, 244, 0.45);
+  box-shadow: 0 6px 20px -2px rgba(66, 133, 244, 0.25), 0 4px 12px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

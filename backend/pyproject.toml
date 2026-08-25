@@ -1,0 +1,55 @@
+[project]
+name = "gdg-club-faq-assistant"
+version = "0.1.0"
+description = "Grounded AI FAQ assistant for GDG On Campus"
+# Local dev runs 3.13; Vercel's Python runtime is 3.12. Stay compatible with both.
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0",
+    "alembic>=1.14",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3.6",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.28",
+    "numpy>=2.1",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    # Live tests hit real provider APIs; excluded from the default run so the
+    # everyday suite stays offline, deterministic and fast.
+    "live: requires real LLM provider credentials and network access",
+    # Postgres tests need the Docker database up. Pure-logic tests stay on
+    # in-memory SQLite so the everyday suite needs no infrastructure, but the
+    # pgvector search path is only real on Postgres and is covered here.
+    "pg: requires the local Postgres/pgvector container (docker compose up -d)",
+]
+addopts = "-m 'not live and not pg'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
